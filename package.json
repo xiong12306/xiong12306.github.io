@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "astro": "^7.4.14",
-    "lxgw-wenkai-webfont": "^1.7.0"
+    "@fontsource/smiley-sans": "^5.2.2",
+    "astro": "^7.4.14"
   },
   "packageManager": "pnpm@10.33.0"
 }
