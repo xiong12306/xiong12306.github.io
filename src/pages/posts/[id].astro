@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  return (await getCollection("posts")).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={`${post.data.title}｜熊健`} description={post.data.summary}>
+  <article class="prose post">
+    <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
+    <h1>{post.data.title}</h1>
+    <Content />
+    <p><a href="/posts/">全部观点</a></p>
+  </article>
+</Base>

@@ -10,3 +10,19 @@ pnpm dev
 ```
 
 需要 Node 24（见 `.nvmrc`）。
+
+## 发一篇观点
+
+在 `src/content/posts/` 下新建一个 Markdown 文件，文件名就是文章的网址（`my-take.md` 对应 `/posts/my-take/`）：
+
+```markdown
+---
+title: 标题
+date: 2026-12-08
+summary: 一句话摘要，显示在列表和 RSS 里。
+---
+
+正文，用 Markdown 写。
+```
+
+提交并推到 `main`，一分钟左右上线。最新的两篇会作为黄色便签出现在首页画布上。

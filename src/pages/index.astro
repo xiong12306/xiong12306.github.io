@@ -1,6 +1,8 @@
 ---
-import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
-import "lxgw-wenkai-webfont/lxgwwenkai-bold.css";
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.data.date);
 
 const github = "https://github.com/xiong12306";
 const projects = [
@@ -28,32 +30,18 @@ const lately = [
   "系统语言是中文时，git 的报错也是中文，程序认不出来。改成不管什么语言都按英文读。",
   "AI 画板上，已经批准过的请求还留着“等你批准”的卡片。改了提示方式，让它们不再出现。",
 ];
-const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three.js", "Node.js", "Python"];
+const work = [
+  "大型画布类的网页应用：一屏上有成百上千个能点能拖的东西时，怎么画得动，怎么管住状态。",
+  "浏览器里的音视频处理：把原本要装软件才能做的事搬进网页。",
+  "同一个产品的桌面端。",
+  "服务端：把各家生成模型接成统一接口的网关层，用 Go；其它后端服务，用 Python。",
+  "交付：容器化部署，端到端的自动化测试。",
+];
+const stack = ["TypeScript", "React", "Next.js", "Vue", "Konva", "Three.js", "Node.js", "Python", "Go", "Docker"];
+const day = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>熊健｜做创作工具的前端工程师</title>
-    <meta name="description" content="熊健，前端工程师，做 AI 创作工具：无限画布、浏览器里的视频编辑、多人实时协作。" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:title" content="熊健｜做创作工具的前端工程师" />
-    <meta property="og:description" content="无限画布、浏览器里的视频编辑、多人实时协作。" />
-    <meta property="og:image" content="https://xiong12306.github.io/avatar.jpg" />
-  </head>
-  <body>
-    <header class="bar">
-      <a class="bar-name" href="/">熊健</a>
-      <nav>
-        <a href="#projects">项目</a>
-        <a href="#lately">最近</a>
-        <a href={github}>GitHub</a>
-      </nav>
-    </header>
-
-    <main>
+<Base title="熊健｜做创作工具的全栈工程师" description="熊健，全栈工程师，做 AI 创作工具：从画布和编辑器，到模型接入、服务和部署。">
       <section class="board" id="board" aria-label="画布：熊健和他的项目">
         <div class="world" id="world">
           <svg class="wires" id="wires" aria-hidden="true"></svg>
@@ -67,12 +55,12 @@ const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three
             <i class="grip tl"></i><i class="grip tr"></i><i class="grip bl"></i><i class="grip br"></i>
             <img src="/avatar.jpg" alt="熊健的头像" width="72" height="72" />
             <h1>我做让人创作的工具</h1>
-            <p>前端工程师。平时写无限画布、浏览器里的视频编辑器，还有多人一起改同一份东西的实时协作。</p>
+            <p>全栈工程师。前端写画布和编辑器，后端写服务、接模型、管部署。</p>
           </div>
 
           {
             projects.map((p, i) => (
-              <a class="node card" data-id={p.id} href={p.url} style={`--x:${700 + i * 70}px;--y:${70 + i * 270}px`}>
+              <a class="node card" data-id={p.id} href={p.url} style={`--x:${700 + i * 70}px;--y:${50 + i * 240}px`}>
                 <h2>{p.name}</h2>
                 <p>{p.line}</p>
                 <ul class="chips">{p.stack.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
@@ -80,12 +68,21 @@ const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three
             ))
           }
 
-          <a class="node card" data-id="lately" href="#lately" style="--x:640px;--y:620px">
-            <h2>最近在给一个 AI 编码工具修 bug</h2>
-            <p>跨平台测试、中文环境、AI 画板的提示方式。</p>
+          <a class="node card" data-id="work" href="#work" style="--x:730px;--y:540px">
+            <h2>在一家做 AI 内容创作的公司写产品</h2>
+            <p>网页端、桌面端、服务端都写，一直写到部署上线。</p>
           </a>
 
-          <div class="node card plain" data-id="stack" style="--x:120px;--y:610px">
+          {
+            posts.slice(0, 2).map((post, i) => (
+              <a class="node note" href={`/posts/${post.id}/`} style={`--x:${450 + i * 24}px;--y:${560 + i * 130}px;--tilt:${i ? -1.5 : 2}deg`}>
+                <small>我写的</small>
+                {post.data.title}
+              </a>
+            ))
+          }
+
+          <div class="node card plain" data-id="stack" style="--x:60px;--y:600px">
             <h2>常用的</h2>
             <ul class="chips">{stack.map((s) => <li>{s}</li>)}</ul>
           </div>
@@ -112,160 +109,35 @@ const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three
         }
       </section>
 
-      <section class="prose" id="lately">
-        <h2>最近</h2>
-        <p>这阵子在给一个 AI 编码代理项目提交修复。仓库还没公开，所以这里只说做了什么：</p>
+      <section class="prose" id="work">
+        <h2>工作</h2>
+        <p>我在一家做 AI 内容创作的公司做全栈开发。公司的代码不公开，这里只说我每天在解决哪几类问题：</p>
+        <ul class="list">{work.map((w) => <li>{w}</li>)}</ul>
+        <h3>工作之外</h3>
+        <p>这阵子在给一个 AI 编码工具提交修复：</p>
         <ul class="list">{lately.map((l) => <li>{l}</li>)}</ul>
+      </section>
+
+      <section class="prose" id="posts">
+        <h2>观点</h2>
+        <ul class="posts">
+          {
+            posts.slice(0, 3).map((post) => (
+              <li>
+                <time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time>
+                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                <p>{post.data.summary}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p><a href="/posts/">看全部</a></p>
       </section>
 
       <section class="prose" id="contact">
         <h2>找我</h2>
-        <p>代码都在 <a href={github}>GitHub @xiong12306</a>。想聊创作工具、画布或者协作编辑，可以在任意仓库开个 issue。</p>
+        <p>代码都在 <a href={github}>GitHub @xiong12306</a>。想聊创作工具、画布或者模型接入，可以在任意仓库开个 issue。</p>
       </section>
-    </main>
-
-    <footer>
-      <p>用 Astro 写的，<a href={`${github}/xiong12306.github.io`}>源码在这里</a>。</p>
-    </footer>
-
-    <style is:global>
-      :root {
-        --paper: #eef1f4;
-        --ink: #16202e;
-        --soft: #5b6878;
-        --line: #c5cdd8;
-        --select: #2f6bff;
-        --sticky: #ffd84d;
-        --card: #ffffff;
-        --hand: "LXGW WenKai", "Kaiti SC", STKaiti, serif;
-        --body: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font: 16px/1.75 var(--body);
-      }
-      a { color: inherit; text-decoration-color: var(--select); text-underline-offset: 3px; }
-      a:focus-visible, button:focus-visible { outline: 2px solid var(--select); outline-offset: 3px; }
-      h1, h2, h3 { font-family: var(--hand); font-weight: 700; line-height: 1.3; margin: 0; }
-
-      .bar {
-        position: sticky; top: 0; z-index: 5;
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 10px 20px;
-        background: var(--card);
-        border-bottom: 1px solid var(--line);
-      }
-      .bar-name { font: 700 20px var(--hand); text-decoration: none; }
-      .bar nav { display: flex; gap: 20px; font-size: 15px; }
-      .bar nav a { text-decoration: none; }
-      .bar nav a:hover { text-decoration: underline; }
-
-      /* The board. On wide screens it is a pannable canvas; on narrow ones the nodes simply stack. */
-      .board {
-        position: relative;
-        background-image: radial-gradient(circle, var(--line) 1.2px, transparent 1.3px);
-        background-size: 24px 24px;
-        border-bottom: 1px solid var(--line);
-      }
-      .world { display: grid; gap: 20px; padding: 24px 20px 32px; }
-      .wires, .zoom { display: none; }
-
-      .node { margin: 0; }
-      .sticky {
-        display: none;
-        background: var(--sticky);
-        padding: 14px 16px;
-        font: 18px/1.5 var(--hand);
-        box-shadow: 2px 3px 0 rgba(22, 32, 46, 0.18);
-        max-width: 260px;
-        transform: rotate(-2deg);
-      }
-      .me {
-        position: relative;
-        background: var(--card);
-        border: 1.5px solid var(--select);
-        padding: 22px 22px 18px;
-        margin-top: 14px;
-      }
-      .me h1 { font-size: clamp(28px, 6vw, 38px); margin: 14px 0 8px; }
-      .me p { margin: 0; color: var(--soft); }
-      .me img { display: block; border-radius: 50%; }
-      .tag {
-        position: absolute; left: -1.5px; top: -24px;
-        background: var(--select); color: #fff;
-        font-size: 12px; line-height: 22px; padding: 0 8px;
-      }
-      .grip {
-        position: absolute; width: 9px; height: 9px;
-        background: var(--card); border: 1.5px solid var(--select);
-      }
-      .grip.tl { left: -5px; top: -5px; } .grip.tr { right: -5px; top: -5px; }
-      .grip.bl { left: -5px; bottom: -5px; } .grip.br { right: -5px; bottom: -5px; }
-
-      .card {
-        display: block;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 16px 18px;
-        text-decoration: none;
-      }
-      a.card:hover { border-color: var(--select); }
-      .card h2 { font-size: 21px; margin-bottom: 4px; }
-      .card p { margin: 0 0 10px; color: var(--soft); font-size: 15px; line-height: 1.6; }
-      .card.plain h2 { margin-bottom: 10px; }
-
-      .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-      .chips li {
-        font-size: 13px; line-height: 1; padding: 6px 9px;
-        border: 1px solid var(--line); border-radius: 99px; color: var(--soft);
-        background: var(--card);
-      }
-
-      .prose { max-width: 680px; margin: 0 auto; padding: 56px 20px 0; }
-      .prose > h2 { font-size: 30px; margin-bottom: 18px; }
-      .prose article { margin-bottom: 32px; }
-      .prose h3 { font-size: 22px; margin-bottom: 6px; }
-      .prose p { margin: 0 0 12px; }
-      .list { margin: 0; padding-left: 1.2em; }
-      .list li { margin-bottom: 8px; }
-      footer { max-width: 680px; margin: 0 auto; padding: 64px 20px 40px; color: var(--soft); font-size: 14px; }
-
-      @media (min-width: 900px) {
-        .board { height: min(76vh, 720px); min-height: 520px; overflow: hidden; cursor: grab; touch-action: none; }
-        .board.panning { cursor: grabbing; user-select: none; }
-        .world {
-          display: block; padding: 0;
-          position: absolute; left: 0; top: 0; width: 1200px; height: 800px;
-          transform-origin: 0 0;
-        }
-        .node { position: absolute; left: var(--x); top: var(--y); }
-        .sticky { display: block; width: 230px; }
-        .me { width: 400px; margin: 0; }
-        .card { width: 340px; }
-        .card[data-id="lately"] { width: 380px; }
-        .card[data-id="stack"] { width: 360px; }
-        .wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-        .wires path { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.7; }
-        .zoom {
-          display: flex; align-items: center; gap: 2px;
-          position: absolute; left: 16px; bottom: 16px;
-          background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px;
-          cursor: default;
-        }
-        .zoom button {
-          font: inherit; font-size: 14px; color: var(--ink);
-          background: none; border: 0; border-radius: 5px; padding: 4px 10px; cursor: pointer;
-        }
-        .zoom button:hover { background: var(--paper); }
-        .zoom output { font-size: 13px; min-width: 46px; text-align: center; color: var(--soft); font-variant-numeric: tabular-nums; }
-      }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    </style>
 
     <script>
       // The canvas: drag to pan, buttons or ctrl/cmd + wheel to zoom. Below 900px the nodes stack and none of this runs.
@@ -274,7 +146,7 @@ const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three
       const wires = document.getElementById("wires")!;
       const level = document.getElementById("zoom-level")!;
       const wide = matchMedia("(min-width: 900px)");
-      const EDGES = [["me", "collab"], ["me", "boss"], ["me", "lately"], ["me", "stack"]];
+      const EDGES = [["me", "collab"], ["me", "boss"], ["me", "work"], ["me", "stack"]];
       let x = 0, y = 0, scale = 1;
 
       const node = (id: string) => world.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
@@ -368,5 +240,4 @@ const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three
       document.fonts.ready.then(layout);
       layout();
     </script>
-  </body>
-</html>
+</Base>
