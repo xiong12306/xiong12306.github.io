@@ -1,27 +1,13 @@
 ---
 import { getCollection } from "astro:content";
-import { SECTIONS, sectionName, type SectionId } from "../sections";
+import { sectionName, type SectionId } from "../sections";
 
-/** The writing area: tabs for the boards, then the posts of the chosen one (all of them when none is chosen). */
+/** The posts of one board, newest first; of every board when none is given. */
 interface Props { section?: SectionId; limit?: number }
 const { section, limit } = Astro.props;
 const all = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.data.date);
 const shown = all.filter((p) => !section || p.data.section === section).slice(0, limit);
-const count = (id: SectionId) => all.filter((p) => p.data.section === id).length;
-const about = section ? SECTIONS.find((s) => s.id === section)!.about : "按时间排的全部内容。";
 ---
-
-<nav class="tabs" aria-label="板块">
-  <a href="/posts/" aria-current={section ? undefined : "page"}>全部 <span>{all.length}</span></a>
-  {
-    SECTIONS.map((s) => (
-      <a href={`/${s.id}/`} aria-current={section === s.id ? "page" : undefined}>
-        {s.name} <span>{count(s.id)}</span>
-      </a>
-    ))
-  }
-</nav>
-<p class="tabs-about">{about}</p>
 
 {
   shown.length === 0 ? (
@@ -29,7 +15,7 @@ const about = section ? SECTIONS.find((s) => s.id === section)!.about : "按时�
   ) : (
     <ul class="posts">
       {shown.map((post) => (
-        <li>
+        <li class="glow">
           <span class="meta">
             <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
             {!section && <a href={`/${post.data.section}/`}>{sectionName(post.data.section as SectionId)}</a>}

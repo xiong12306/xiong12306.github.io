@@ -1,15 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Writing from "../../components/Writing.astro";
+import { getCollection } from "astro:content";
 import { SECTIONS } from "../../sections";
 
 export const getStaticPaths = () => SECTIONS.map((s) => ({ params: { section: s.id }, props: { s } }));
 const { s } = Astro.props;
+const count = (await getCollection("posts")).filter((p) => p.data.section === s.id).length;
 ---
 
 <Base title={`${s.name}｜熊健`} description={s.about}>
   <section class="prose">
-    <h2>写作</h2>
+    <header class="board-head">
+      <h1>{s.name}</h1>
+      <p>{s.about}共 {count} 篇。</p>
+    </header>
     <Writing section={s.id} />
   </section>
 </Base>

@@ -32,6 +32,7 @@ const nav = [
     <meta property="og:image" content="https://xiong12306.github.io/avatar.jpg" />
   </head>
   <body>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <canvas id="dust" aria-hidden="true"></canvas>
     <header class="top">
       <a class="who" href="/"><img src="/avatar.jpg" alt="" width="36" height="36" />熊健</a>
@@ -57,6 +58,8 @@ const nav = [
         --soft: #9aa4b2;
         --line: #272d38;
         --court: #ff6a2a;
+        --court-rgb: 255, 106, 42;
+        --glow: 0.55;
         --wash: rgba(255, 106, 42, 0.14);
         --chip: #ffb690;
         --trail: #3ecf9a;
@@ -73,6 +76,8 @@ const nav = [
         --soft: #5f6875;
         --line: #e4e7ec;
         --court: #ff5b14;
+        --court-rgb: 255, 91, 20;
+        --glow: 0.3;
         --wash: #fff1e8;
         --chip: #9a3608;
         --trail: #12805c;
@@ -83,8 +88,26 @@ const nav = [
       }
       * { box-sizing: border-box; }
       #dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+      /* Three big soft lights that drift behind everything: court orange, trail green, and a blue for the AI work. */
+      .aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; opacity: var(--glow); }
+      .aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); animation: drift 26s ease-in-out infinite alternate; }
+      .aurora i:nth-child(1) { background: rgba(var(--court-rgb), 0.5); left: -12vmax; top: -16vmax; }
+      .aurora i:nth-child(2) { background: rgba(62, 207, 154, 0.32); right: -14vmax; top: 22vh; animation-duration: 32s; animation-direction: alternate-reverse; }
+      .aurora i:nth-child(3) { background: rgba(84, 120, 255, 0.34); left: 24vw; bottom: -26vmax; animation-duration: 38s; }
+      @keyframes drift { to { transform: translate(9vmax, 7vmax) scale(1.18); } }
+
+      .glow { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(8px); transition: border-color 0.2s, transform 0.2s; }
+      .glow::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+        background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--court-rgb), 0.22), transparent 70%);
+      }
+      .glow:hover { border-color: rgba(var(--court-rgb), 0.6); transform: translateY(-2px); }
+      .glow:hover::before { opacity: 1; }
+      .glow > * { position: relative; }
       html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--body); }
+      main { flex: 1; }
+      body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--body); }
       a { color: inherit; text-decoration-color: var(--court); text-underline-offset: 4px; text-decoration-thickness: 2px; }
       a:focus-visible { outline: 2px solid var(--court); outline-offset: 3px; border-radius: 4px; }
       h1, h2, h3 { font: italic 400 1em/1.25 var(--show); margin: 0; }
@@ -133,18 +156,20 @@ const nav = [
       .list li::marker { color: var(--court); }
 
       .posts { list-style: none; margin: 0 0 20px; padding: 0; }
-      .posts li { margin-bottom: 22px; }
+      .posts li { margin-bottom: 16px; padding: 20px 24px; }
       .posts p { margin: 4px 0 0; color: var(--soft); }
       .posts .title { font: italic 400 23px/1.4 var(--show); text-decoration: none; }
       .posts .title:hover { text-decoration: underline; }
       .meta { display: flex; gap: 10px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
-      .empty { color: var(--soft); padding: 28px 0; }
-      .tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 99px; }
-      .tabs a { padding: 4px 14px; border-radius: 99px; text-decoration: none; font-size: 15px; }
-      .tabs a:hover { background: var(--wash); }
-      .tabs a[aria-current] { background: var(--court); color: #fff; }
-      .tabs span { font-size: 12px; opacity: 0.7; font-variant-numeric: tabular-nums; }
-      .tabs-about { color: var(--soft); font-size: 14px; margin: 10px 0 26px; }
+      .empty { color: var(--soft); }
+      .empty { border: 1px dashed var(--line); border-radius: 18px; padding: 40px 24px; text-align: center; }
+      .board-head { padding: 40px 0 36px; }
+      .board-head h1 {
+        font-size: clamp(72px, 16vw, 132px); line-height: 1;
+        background: linear-gradient(100deg, var(--ink) 30%, var(--court)); -webkit-background-clip: text; background-clip: text; color: transparent;
+        padding-right: 0.15em; width: fit-content;
+      }
+      .board-head p { color: var(--soft); margin: 14px 0 0; }
 
       .post { padding-bottom: 8px; }
       .post h1 { font-size: clamp(32px, 6vw, 44px); margin: 6px 0 28px; }
@@ -157,14 +182,14 @@ const nav = [
       .post pre { overflow-x: auto; padding: 14px 16px; border-radius: 10px; margin: 0 0 12px; font-size: 14px; line-height: 1.6; }
       .post pre code { background: none; padding: 0; }
 
-      footer { max-width: 1040px; margin: 0 auto; padding: 96px 24px 40px; color: var(--soft); font-size: 14px; }
+      footer { width: 100%; max-width: 1040px; margin: 0 auto; padding: 96px 24px 40px; color: var(--soft); font-size: 14px; }
 
       @media (max-width: 760px) {
         .top { grid-template-columns: 1fr auto; padding: 10px 16px; background: var(--glass); backdrop-filter: blur(10px); }
         .pill { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; box-shadow: none; }
         html { scroll-padding-top: 120px; }
       }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .aurora i { animation: none; } .glow { transition: none; } }
     </style>
 
     <script>
@@ -176,31 +201,39 @@ const nav = [
         paint();
       });
 
-      // Background: a few dozen slow dots, joined when close. Kept cheap: at most 60 dots, about 30 frames a second,
-      // stopped while the tab is hidden, and a single still frame for people who asked for less motion.
+      // Cards marked .glow get a soft light that follows the pointer.
+      document.addEventListener("pointermove", (e) => {
+        const card = (e.target as HTMLElement).closest<HTMLElement>(".glow");
+        if (!card) return;
+        const box = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+        card.style.setProperty("--my", `${e.clientY - box.top}px`);
+      });
+
+      // Background: slow dots at three depths, joined when close, and drawn toward the pointer. Kept cheap: at most
+      // 90 dots, about 30 frames a second, stopped while the tab is hidden, one still frame for reduced motion.
       const canvas = document.getElementById("dust") as HTMLCanvasElement;
       const ctx = canvas.getContext("2d")!;
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const REACH = 130;
-      let dots: { x: number; y: number; vx: number; vy: number; r: number; hot: boolean }[] = [];
-      let w = 0, h = 0, last = 0;
+      const REACH = 120, PULL = 190;
+      let dots: { x: number; y: number; vx: number; vy: number; z: number; hot: boolean }[] = [];
+      let w = 0, h = 0, last = 0, px = -999, py = -999;
 
       function size() {
         const ratio = Math.min(devicePixelRatio, 2);
         w = innerWidth; h = innerHeight;
         canvas.width = w * ratio; canvas.height = h * ratio;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        dots = Array.from({ length: Math.min(60, Math.round((w * h) / 24000)) }, (_, i) => ({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
-          r: 1 + Math.random() * 1.6, hot: i % 6 === 0,
-        }));
+        dots = Array.from({ length: Math.min(90, Math.round((w * h) / 14000)) }, (_, i) => {
+          const z = 0.4 + (i % 3) * 0.3; // far, middle, near: nearer dots are bigger and faster
+          return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * z, vy: (Math.random() - 0.5) * z, z, hot: i % 5 === 0 };
+        });
         paint();
       }
 
       function paint() {
         const style = getComputedStyle(root);
-        const ink = style.getPropertyValue("--dust"), court = style.getPropertyValue("--court");
+        const ink = style.getPropertyValue("--dust"), court = style.getPropertyValue("--court-rgb");
         ctx.clearRect(0, 0, w, h);
         ctx.lineWidth = 1;
         for (let i = 0; i < dots.length; i++) {
@@ -208,11 +241,20 @@ const nav = [
           for (let j = i + 1; j < dots.length; j++) {
             const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
             if (d > REACH) continue;
-            ctx.strokeStyle = `rgba(${ink}, ${0.14 * (1 - d / REACH)})`;
+            ctx.strokeStyle = `rgba(${ink}, ${0.16 * (1 - d / REACH)})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
-          ctx.fillStyle = a.hot ? court : `rgba(${ink}, 0.3)`;
-          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
+          const near = Math.hypot(a.x - px, a.y - py);
+          if (near < PULL) {
+            ctx.strokeStyle = `rgba(${court}, ${0.55 * (1 - near / PULL)})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(px, py); ctx.stroke();
+          }
+          if (a.hot) {
+            ctx.fillStyle = `rgba(${court}, 0.16)`;
+            ctx.beginPath(); ctx.arc(a.x, a.y, a.z * 7, 0, 7); ctx.fill();
+          }
+          ctx.fillStyle = a.hot ? `rgb(${court})` : `rgba(${ink}, ${0.2 + a.z * 0.3})`;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.z * 2.2, 0, 7); ctx.fill();
         }
       }
 
@@ -222,6 +264,8 @@ const nav = [
         if (now - last < 33) return;
         last = now;
         for (const d of dots) {
+          const dx = px - d.x, dy = py - d.y, near = Math.hypot(dx, dy);
+          if (near < PULL && near > 1) { d.x += (dx / near) * 0.35 * d.z; d.y += (dy / near) * 0.35 * d.z; }
           d.x += d.vx; d.y += d.vy;
           if (d.x < 0 || d.x > w) d.vx = -d.vx;
           if (d.y < 0 || d.y > h) d.vy = -d.vy;
@@ -230,6 +274,8 @@ const nav = [
       }
 
       addEventListener("resize", size);
+      addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; });
+      document.addEventListener("pointerleave", () => { px = py = -999; });
       size();
       if (!still) {
         requestAnimationFrame(tick);

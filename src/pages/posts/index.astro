@@ -1,11 +1,17 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Writing from "../../components/Writing.astro";
+import { getCollection } from "astro:content";
+
+const count = (await getCollection("posts")).length;
 ---
 
-<Base title="写作｜熊健" description="熊健的观点、分享和笔记。">
+<Base title="全部写作｜熊健" description="熊健的观点、分享和笔记。">
   <section class="prose">
-    <h2>写作</h2>
+    <header class="board-head">
+      <h1>全部</h1>
+      <p>观点、分享和笔记，按时间排在一起。共 {count} 篇。</p>
+    </header>
     <Writing />
   </section>
 </Base>
