@@ -1,0 +1,372 @@
+---
+import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
+import "lxgw-wenkai-webfont/lxgwwenkai-bold.css";
+
+const github = "https://github.com/xiong12306";
+const projects = [
+  {
+    id: "collab",
+    name: "Collab Docs",
+    url: `${github}/collab-docs`,
+    line: "多人实时协作文档，像 Google Docs 那样一起写。",
+    detail:
+      "多人同时编辑同一篇文档，能看到彼此的光标和选区。同步用 Yjs 的 CRDT，编辑器是 Tiptap，带文档权限管理，数据存在 Supabase。",
+    stack: ["Next.js 15", "React 19", "Yjs", "Tiptap", "Supabase"],
+  },
+  {
+    id: "boss",
+    name: "BossAIGC",
+    url: `${github}/forbossaigc`,
+    line: "一句话吩咐 AI 出图、出视频的助手。",
+    detail:
+      "把“打开工具、写提示词、等结果、下载、转发”这一串操作收成一句话。助手负责听懂、复述确认、调用生成平台、把结果交回来。分成接入、理解、确认、编排、执行、交付六层，各层之间用统一的数据契约通信。",
+    stack: ["Python", "TypeScript", "任务编排", "人工确认"],
+  },
+];
+const lately = [
+  "让一套只在 macOS 上跑过的测试在 Windows 上也能通过，顺手修掉两处真实的跨平台 bug。",
+  "系统语言是中文时，git 的报错也是中文，程序认不出来。改成不管什么语言都按英文读。",
+  "AI 画板上，已经批准过的请求还留着“等你批准”的卡片。改了提示方式，让它们不再出现。",
+];
+const stack = ["TypeScript", "React", "Next.js", "Vue", "Canvas / Konva", "Three.js", "Node.js", "Python"];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>熊健｜做创作工具的前端工程师</title>
+    <meta name="description" content="熊健，前端工程师，做 AI 创作工具：无限画布、浏览器里的视频编辑、多人实时协作。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="熊健｜做创作工具的前端工程师" />
+    <meta property="og:description" content="无限画布、浏览器里的视频编辑、多人实时协作。" />
+    <meta property="og:image" content="https://xiong12306.github.io/avatar.jpg" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-name" href="/">熊健</a>
+      <nav>
+        <a href="#projects">项目</a>
+        <a href="#lately">最近</a>
+        <a href={github}>GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="board" id="board" aria-label="画布：熊健和他的项目">
+        <div class="world" id="world">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+          <p class="node sticky" data-id="sticky" style="--x:96px;--y:48px">
+            这一页是张画布。按住空白处拖动，四处看看。
+          </p>
+
+          <div class="node me" data-id="me" style="--x:150px;--y:250px">
+            <span class="tag">熊健</span>
+            <i class="grip tl"></i><i class="grip tr"></i><i class="grip bl"></i><i class="grip br"></i>
+            <img src="/avatar.jpg" alt="熊健的头像" width="72" height="72" />
+            <h1>我做让人创作的工具</h1>
+            <p>前端工程师。平时写无限画布、浏览器里的视频编辑器，还有多人一起改同一份东西的实时协作。</p>
+          </div>
+
+          {
+            projects.map((p, i) => (
+              <a class="node card" data-id={p.id} href={p.url} style={`--x:${700 + i * 70}px;--y:${70 + i * 270}px`}>
+                <h2>{p.name}</h2>
+                <p>{p.line}</p>
+                <ul class="chips">{p.stack.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
+              </a>
+            ))
+          }
+
+          <a class="node card" data-id="lately" href="#lately" style="--x:640px;--y:620px">
+            <h2>最近在给一个 AI 编码工具修 bug</h2>
+            <p>跨平台测试、中文环境、AI 画板的提示方式。</p>
+          </a>
+
+          <div class="node card plain" data-id="stack" style="--x:120px;--y:610px">
+            <h2>常用的</h2>
+            <ul class="chips">{stack.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        </div>
+
+        <div class="zoom" id="zoom">
+          <button type="button" data-zoom="-1" aria-label="缩小">−</button>
+          <output id="zoom-level">100%</output>
+          <button type="button" data-zoom="1" aria-label="放大">+</button>
+          <button type="button" data-zoom="0">回到原位</button>
+        </div>
+      </section>
+
+      <section class="prose" id="projects">
+        <h2>项目</h2>
+        {
+          projects.map((p) => (
+            <article>
+              <h3><a href={p.url}>{p.name}</a></h3>
+              <p>{p.detail}</p>
+              <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+            </article>
+          ))
+        }
+      </section>
+
+      <section class="prose" id="lately">
+        <h2>最近</h2>
+        <p>这阵子在给一个 AI 编码代理项目提交修复。仓库还没公开，所以这里只说做了什么：</p>
+        <ul class="list">{lately.map((l) => <li>{l}</li>)}</ul>
+      </section>
+
+      <section class="prose" id="contact">
+        <h2>找我</h2>
+        <p>代码都在 <a href={github}>GitHub @xiong12306</a>。想聊创作工具、画布或者协作编辑，可以在任意仓库开个 issue。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>用 Astro 写的，<a href={`${github}/xiong12306.github.io`}>源码在这里</a>。</p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --paper: #eef1f4;
+        --ink: #16202e;
+        --soft: #5b6878;
+        --line: #c5cdd8;
+        --select: #2f6bff;
+        --sticky: #ffd84d;
+        --card: #ffffff;
+        --hand: "LXGW WenKai", "Kaiti SC", STKaiti, serif;
+        --body: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.75 var(--body);
+      }
+      a { color: inherit; text-decoration-color: var(--select); text-underline-offset: 3px; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--select); outline-offset: 3px; }
+      h1, h2, h3 { font-family: var(--hand); font-weight: 700; line-height: 1.3; margin: 0; }
+
+      .bar {
+        position: sticky; top: 0; z-index: 5;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 20px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar-name { font: 700 20px var(--hand); text-decoration: none; }
+      .bar nav { display: flex; gap: 20px; font-size: 15px; }
+      .bar nav a { text-decoration: none; }
+      .bar nav a:hover { text-decoration: underline; }
+
+      /* The board. On wide screens it is a pannable canvas; on narrow ones the nodes simply stack. */
+      .board {
+        position: relative;
+        background-image: radial-gradient(circle, var(--line) 1.2px, transparent 1.3px);
+        background-size: 24px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .world { display: grid; gap: 20px; padding: 24px 20px 32px; }
+      .wires, .zoom { display: none; }
+
+      .node { margin: 0; }
+      .sticky {
+        display: none;
+        background: var(--sticky);
+        padding: 14px 16px;
+        font: 18px/1.5 var(--hand);
+        box-shadow: 2px 3px 0 rgba(22, 32, 46, 0.18);
+        max-width: 260px;
+        transform: rotate(-2deg);
+      }
+      .me {
+        position: relative;
+        background: var(--card);
+        border: 1.5px solid var(--select);
+        padding: 22px 22px 18px;
+        margin-top: 14px;
+      }
+      .me h1 { font-size: clamp(28px, 6vw, 38px); margin: 14px 0 8px; }
+      .me p { margin: 0; color: var(--soft); }
+      .me img { display: block; border-radius: 50%; }
+      .tag {
+        position: absolute; left: -1.5px; top: -24px;
+        background: var(--select); color: #fff;
+        font-size: 12px; line-height: 22px; padding: 0 8px;
+      }
+      .grip {
+        position: absolute; width: 9px; height: 9px;
+        background: var(--card); border: 1.5px solid var(--select);
+      }
+      .grip.tl { left: -5px; top: -5px; } .grip.tr { right: -5px; top: -5px; }
+      .grip.bl { left: -5px; bottom: -5px; } .grip.br { right: -5px; bottom: -5px; }
+
+      .card {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 18px;
+        text-decoration: none;
+      }
+      a.card:hover { border-color: var(--select); }
+      .card h2 { font-size: 21px; margin-bottom: 4px; }
+      .card p { margin: 0 0 10px; color: var(--soft); font-size: 15px; line-height: 1.6; }
+      .card.plain h2 { margin-bottom: 10px; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+      .chips li {
+        font-size: 13px; line-height: 1; padding: 6px 9px;
+        border: 1px solid var(--line); border-radius: 99px; color: var(--soft);
+        background: var(--card);
+      }
+
+      .prose { max-width: 680px; margin: 0 auto; padding: 56px 20px 0; }
+      .prose > h2 { font-size: 30px; margin-bottom: 18px; }
+      .prose article { margin-bottom: 32px; }
+      .prose h3 { font-size: 22px; margin-bottom: 6px; }
+      .prose p { margin: 0 0 12px; }
+      .list { margin: 0; padding-left: 1.2em; }
+      .list li { margin-bottom: 8px; }
+      footer { max-width: 680px; margin: 0 auto; padding: 64px 20px 40px; color: var(--soft); font-size: 14px; }
+
+      @media (min-width: 900px) {
+        .board { height: min(76vh, 720px); min-height: 520px; overflow: hidden; cursor: grab; touch-action: none; }
+        .board.panning { cursor: grabbing; user-select: none; }
+        .world {
+          display: block; padding: 0;
+          position: absolute; left: 0; top: 0; width: 1200px; height: 800px;
+          transform-origin: 0 0;
+        }
+        .node { position: absolute; left: var(--x); top: var(--y); }
+        .sticky { display: block; width: 230px; }
+        .me { width: 400px; margin: 0; }
+        .card { width: 340px; }
+        .card[data-id="lately"] { width: 380px; }
+        .card[data-id="stack"] { width: 360px; }
+        .wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+        .wires path { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.7; }
+        .zoom {
+          display: flex; align-items: center; gap: 2px;
+          position: absolute; left: 16px; bottom: 16px;
+          background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px;
+          cursor: default;
+        }
+        .zoom button {
+          font: inherit; font-size: 14px; color: var(--ink);
+          background: none; border: 0; border-radius: 5px; padding: 4px 10px; cursor: pointer;
+        }
+        .zoom button:hover { background: var(--paper); }
+        .zoom output { font-size: 13px; min-width: 46px; text-align: center; color: var(--soft); font-variant-numeric: tabular-nums; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+
+    <script>
+      // The canvas: drag to pan, buttons or ctrl/cmd + wheel to zoom. Below 900px the nodes stack and none of this runs.
+      const board = document.getElementById("board")!;
+      const world = document.getElementById("world")!;
+      const wires = document.getElementById("wires")!;
+      const level = document.getElementById("zoom-level")!;
+      const wide = matchMedia("(min-width: 900px)");
+      const EDGES = [["me", "collab"], ["me", "boss"], ["me", "lately"], ["me", "stack"]];
+      let x = 0, y = 0, scale = 1;
+
+      const node = (id: string) => world.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
+      const apply = () => {
+        world.style.transform = wide.matches ? `translate(${x}px, ${y}px) scale(${scale})` : "";
+        level.textContent = `${Math.round(scale * 100)}%`;
+      };
+
+      /** Joins the nodes, from the side of one that faces the other. */
+      function wire() {
+        wires.replaceChildren();
+        if (!wide.matches) return;
+        for (const [from, to] of EDGES) {
+          const a = node(from), b = node(to);
+          const ax = a.offsetLeft + a.offsetWidth / 2, ay = a.offsetTop + a.offsetHeight / 2;
+          const bx = b.offsetLeft + b.offsetWidth / 2, by = b.offsetTop + b.offsetHeight / 2;
+          const across = Math.abs(bx - ax) > Math.abs(by - ay);
+          const [sx, sy, ex, ey] = across
+            ? [a.offsetLeft + a.offsetWidth, ay, b.offsetLeft, by]
+            : [ax, a.offsetTop + a.offsetHeight, bx, b.offsetTop];
+          const d = across
+            ? `M${sx},${sy} C${(sx + ex) / 2},${sy} ${(sx + ex) / 2},${ey} ${ex},${ey}`
+            : `M${sx},${sy} C${sx},${(sy + ey) / 2} ${ex},${(sy + ey) / 2} ${ex},${ey}`;
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", d);
+          wires.append(path);
+        }
+      }
+
+      /** Shows everything, centered. */
+      function home() {
+        const nodes = [...world.querySelectorAll<HTMLElement>(".node")];
+        const left = Math.min(...nodes.map((n) => n.offsetLeft)), top = Math.min(...nodes.map((n) => n.offsetTop));
+        const right = Math.max(...nodes.map((n) => n.offsetLeft + n.offsetWidth)), bottom = Math.max(...nodes.map((n) => n.offsetTop + n.offsetHeight));
+        scale = Math.min(1, (board.clientWidth - 80) / (right - left), (board.clientHeight - 80) / (bottom - top));
+        x = (board.clientWidth - (right - left) * scale) / 2 - left * scale;
+        y = (board.clientHeight - (bottom - top) * scale) / 2 - top * scale;
+        apply();
+      }
+
+      function zoomAt(next: number, cx: number, cy: number) {
+        next = Math.min(2, Math.max(0.4, next));
+        x = cx - ((cx - x) * next) / scale;
+        y = cy - ((cy - y) * next) / scale;
+        scale = next;
+        apply();
+      }
+
+      let drag: { id: number; x: number; y: number; moved: boolean } | null = null;
+      board.addEventListener("pointerdown", (e) => {
+        if (!wide.matches || e.button !== 0 || (e.target as HTMLElement).closest(".zoom")) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      });
+      board.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+        if (!drag.moved) {
+          drag.moved = true;
+          board.setPointerCapture(e.pointerId);
+          board.classList.add("panning");
+        }
+        x += dx; y += dy;
+        drag.x = e.clientX; drag.y = e.clientY;
+        apply();
+      });
+      const drop = () => {
+        // A drag that began on a link must not follow it.
+        if (drag?.moved) board.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+        drag = null;
+        board.classList.remove("panning");
+      };
+      board.addEventListener("pointerup", drop);
+      board.addEventListener("pointercancel", drop);
+      board.addEventListener("wheel", (e) => {
+        if (!wide.matches || !(e.ctrlKey || e.metaKey)) return;
+        e.preventDefault();
+        const box = board.getBoundingClientRect();
+        zoomAt(scale * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - box.left, e.clientY - box.top);
+      }, { passive: false });
+      document.getElementById("zoom")!.addEventListener("click", (e) => {
+        const step = (e.target as HTMLElement).closest<HTMLElement>("[data-zoom]")?.dataset.zoom;
+        if (step === undefined) return;
+        if (step === "0") home();
+        else zoomAt(scale + Number(step) * 0.2, board.clientWidth / 2, board.clientHeight / 2);
+      });
+
+      const layout = () => { wire(); home(); };
+      wide.addEventListener("change", layout);
+      addEventListener("resize", layout);
+      document.fonts.ready.then(layout);
+      layout();
+    </script>
+  </body>
+</html>
