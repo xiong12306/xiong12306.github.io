@@ -15,7 +15,7 @@ const nav = [
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,17 +23,25 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="熊健的写作" href="/rss.xml" />
+    <script is:inline>
+      // Before first paint, so the page never flashes the other theme. Dark unless the person chose light.
+      document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+    </script>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://xiong12306.github.io/avatar.jpg" />
   </head>
   <body>
+    <canvas id="dust" aria-hidden="true"></canvas>
     <header class="top">
       <a class="who" href="/"><img src="/avatar.jpg" alt="" width="36" height="36" />熊健</a>
       <nav class="pill" aria-label="主导航">
         {nav.map((n) => <a href={n.href} aria-current={n.href === path ? "page" : undefined}>{n.name}</a>)}
       </nav>
-      <a class="gh" href={github}>GitHub</a>
+      <div class="side">
+        <a href={github}>GitHub</a>
+        <button type="button" id="theme" aria-label="切换深色和浅色"></button>
+      </div>
     </header>
 
     <main><slot /></main>
@@ -44,17 +52,37 @@ const nav = [
 
     <style is:global>
       :root {
+        --paper: #0d1015;
+        --ink: #eef1f5;
+        --soft: #9aa4b2;
+        --line: #272d38;
+        --court: #ff6a2a;
+        --wash: rgba(255, 106, 42, 0.14);
+        --chip: #ffb690;
+        --trail: #3ecf9a;
+        --field: rgba(62, 207, 154, 0.1);
+        --glass: rgba(20, 24, 31, 0.78);
+        --dust: 238, 241, 245;
+        color-scheme: dark;
+        --show: "Smiley Sans", "PingFang SC", "Noto Sans SC", sans-serif;
+        --body: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      }
+      [data-theme="light"] {
         --paper: #ffffff;
         --ink: #12161c;
         --soft: #5f6875;
         --line: #e4e7ec;
         --court: #ff5b14;
         --wash: #fff1e8;
+        --chip: #9a3608;
         --trail: #12805c;
-        --show: "Smiley Sans", "PingFang SC", "Noto Sans SC", sans-serif;
-        --body: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        --field: #eef7f3;
+        --glass: rgba(255, 255, 255, 0.86);
+        --dust: 18, 22, 28;
+        color-scheme: light;
       }
       * { box-sizing: border-box; }
+      #dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
       html { scroll-behavior: smooth; scroll-padding-top: 88px; }
       body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--body); }
       a { color: inherit; text-decoration-color: var(--court); text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -69,24 +97,33 @@ const nav = [
       }
       .who { display: inline-flex; align-items: center; gap: 10px; font: italic 400 20px var(--show); text-decoration: none; justify-self: start; }
       .who img { border-radius: 50%; }
-      .gh { justify-self: end; font-size: 14px; text-decoration: none; color: var(--soft); }
-      .gh:hover { color: var(--ink); }
+      .side { justify-self: end; display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--soft); }
+      .side a { text-decoration: none; }
+      .side a:hover { color: var(--ink); }
+      #theme {
+        font: inherit; color: var(--ink); cursor: pointer;
+        background: var(--glass); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px;
+      }
+      #theme::before { content: "☀ 浅色"; }
+      [data-theme="light"] #theme::before { content: "☾ 深色"; }
+      #theme:hover { border-color: var(--court); }
+      #theme:focus-visible { outline: 2px solid var(--court); outline-offset: 3px; }
       .pill {
         display: flex; gap: 2px; padding: 5px;
-        background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px);
+        background: var(--glass); backdrop-filter: blur(10px);
         border: 1px solid var(--line); border-radius: 99px;
-        box-shadow: 0 6px 20px rgba(18, 22, 28, 0.06);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
       }
       .pill a { padding: 5px 15px; border-radius: 99px; font-size: 15px; text-decoration: none; white-space: nowrap; }
       .pill a:hover { background: var(--wash); }
-      .pill a[aria-current] { background: var(--ink); color: #fff; }
+      .pill a[aria-current] { background: var(--ink); color: var(--paper); }
 
       .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
       .block { padding-top: 88px; }
       .block > h2 { font-size: 34px; margin-bottom: 22px; }
 
       .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-      .chips li { font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 99px; background: var(--wash); color: #9a3608; }
+      .chips li { font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 99px; background: var(--wash); color: var(--chip); }
 
       .prose { max-width: 680px; margin: 0 auto; padding: 48px 24px 0; }
       .prose > h2 { font-size: 34px; margin-bottom: 18px; }
@@ -123,11 +160,81 @@ const nav = [
       footer { max-width: 1040px; margin: 0 auto; padding: 96px 24px 40px; color: var(--soft); font-size: 14px; }
 
       @media (max-width: 760px) {
-        .top { grid-template-columns: 1fr auto; padding: 10px 16px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .top { grid-template-columns: 1fr auto; padding: 10px 16px; background: var(--glass); backdrop-filter: blur(10px); }
         .pill { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; box-shadow: none; }
         html { scroll-padding-top: 120px; }
       }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
+
+    <script>
+      // Theme: the button flips it and the choice is remembered.
+      const root = document.documentElement;
+      document.getElementById("theme")!.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("theme", root.dataset.theme);
+        paint();
+      });
+
+      // Background: a few dozen slow dots, joined when close. Kept cheap: at most 60 dots, about 30 frames a second,
+      // stopped while the tab is hidden, and a single still frame for people who asked for less motion.
+      const canvas = document.getElementById("dust") as HTMLCanvasElement;
+      const ctx = canvas.getContext("2d")!;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const REACH = 130;
+      let dots: { x: number; y: number; vx: number; vy: number; r: number; hot: boolean }[] = [];
+      let w = 0, h = 0, last = 0;
+
+      function size() {
+        const ratio = Math.min(devicePixelRatio, 2);
+        w = innerWidth; h = innerHeight;
+        canvas.width = w * ratio; canvas.height = h * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        dots = Array.from({ length: Math.min(60, Math.round((w * h) / 24000)) }, (_, i) => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+          r: 1 + Math.random() * 1.6, hot: i % 6 === 0,
+        }));
+        paint();
+      }
+
+      function paint() {
+        const style = getComputedStyle(root);
+        const ink = style.getPropertyValue("--dust"), court = style.getPropertyValue("--court");
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineWidth = 1;
+        for (let i = 0; i < dots.length; i++) {
+          const a = dots[i];
+          for (let j = i + 1; j < dots.length; j++) {
+            const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d > REACH) continue;
+            ctx.strokeStyle = `rgba(${ink}, ${0.14 * (1 - d / REACH)})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+          ctx.fillStyle = a.hot ? court : `rgba(${ink}, 0.3)`;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
+        }
+      }
+
+      function tick(now: number) {
+        if (document.hidden) return;
+        requestAnimationFrame(tick);
+        if (now - last < 33) return;
+        last = now;
+        for (const d of dots) {
+          d.x += d.vx; d.y += d.vy;
+          if (d.x < 0 || d.x > w) d.vx = -d.vx;
+          if (d.y < 0 || d.y > h) d.vy = -d.vy;
+        }
+        paint();
+      }
+
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(tick);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(tick); });
+      }
+    </script>
   </body>
 </html>
