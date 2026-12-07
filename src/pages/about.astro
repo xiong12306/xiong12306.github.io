@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import { github, work, lately, stack, sports } from "../data";
+---
+
+<Base title="关于｜熊健" description="熊健，在深圳写代码的全栈工程师。场上写代码，场下打篮球、健身、爬山、徒步。">
+  <section class="wrap">
+    <header class="board-head">
+      <h1>关于</h1>
+      <p>在深圳写代码的全栈工程师，ENFJ。场上和场下各说一点。</p>
+    </header>
+    <div class="about">
+      <div>
+        <h3>场上</h3>
+        <p>我在深圳一家做 AI 内容创作的公司做全栈开发。公司的代码不公开，这里只说我每天在解决哪几类问题：</p>
+        <ul class="list">{work.map((w) => <li>{w}</li>)}</ul>
+        <p class="gap">工作之外，这阵子在给一个 AI 编码工具提交修复：</p>
+        <ul class="list">{lately.map((l) => <li>{l}</li>)}</ul>
+        <ul class="chips gap">{stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <h3>场下</h3>
+        <p>我喜欢所有的运动，这四样最常做：</p>
+        <ul class="sports">
+          {sports.map((s) => <li class="glow"><b>{s.icon}</b><strong>{s.name}</strong><span>{s.line}</span></li>)}
+        </ul>
+        <p class="gap">我是 E 人，喜欢认识人。想聊 AI、聊做产品，或者单纯想在深圳约场球，都可以来 <a href={github}>GitHub</a> 找我。</p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; }
+    .about h3 { font-size: 24px; margin-bottom: 10px; }
+    .about h3::after { content: ""; display: block; width: 28px; height: 3px; background: var(--court); margin-top: 6px; }
+    .about > div:last-child h3::after { background: var(--trail); }
+    .about p { margin: 0 0 12px; }
+    .gap { margin-top: 22px !important; }
+    .sports { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sports li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; }
+    .sports b { grid-row: span 2; font-size: 28px; font-weight: 400; }
+    .sports strong { font: italic 400 21px/1.2 var(--show); }
+    .sports span { font-size: 14px; color: var(--soft); }
+    @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 40px; } }
+  </style>
+</Base>

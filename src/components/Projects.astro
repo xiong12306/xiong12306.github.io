@@ -1,0 +1,23 @@
+---
+import { projects } from "../data";
+---
+
+<div class="projects">
+    {
+      projects.map((p) => (
+        <a class="glow" href={p.url}>
+          <h3>{p.name}</h3>
+          <p>{p.detail}</p>
+          <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+        </a>
+      ))
+    }
+</div>
+
+<style>
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .projects a { display: block; padding: 24px; text-decoration: none; }
+    .projects h3 { font-size: 26px; }
+    .projects p { margin: 8px 0 16px; color: var(--soft); }
+    @media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+</style>

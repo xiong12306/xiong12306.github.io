@@ -9,8 +9,8 @@ const path = Astro.url.pathname;
 const nav = [
   { href: "/", name: "首页" },
   ...SECTIONS.map((s) => ({ href: `/${s.id}/`, name: s.name })),
-  { href: "/#projects", name: "项目" },
-  { href: "/#about", name: "关于" },
+  { href: "/projects/", name: "项目" },
+  { href: "/about/", name: "关于" },
 ];
 ---
 

@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Projects from "../components/Projects.astro";
+import { github, projects } from "../data";
+---
+
+<Base title="项目｜熊健" description="熊健公开的项目。">
+  <section class="wrap">
+    <header class="board-head">
+      <h1>项目</h1>
+      <p>我自己做的、代码公开的东西。共 {projects.length} 个，其余的在 <a href={github}>GitHub</a>。</p>
+    </header>
+    <Projects />
+  </section>
+</Base>
