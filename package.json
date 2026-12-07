@@ -10,5 +10,6 @@
   "dependencies": {
     "astro": "^7.4.14",
     "lxgw-wenkai-webfont": "^1.7.0"
-  }
+  },
+  "packageManager": "pnpm@10.33.0"
 }
