@@ -1,24 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getCollection } from "astro:content";
-
-const posts = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.data.date);
-const day = (d: Date) => d.toISOString().slice(0, 10);
+import Writing from "../../components/Writing.astro";
 ---
 
-<Base title="观点｜熊健" description="熊健对做工具、写代码和用 AI 的看法。">
+<Base title="写作｜熊健" description="熊健的观点、分享和笔记。">
   <section class="prose">
-    <h2>观点</h2>
-    <ul class="posts">
-      {
-        posts.map((post) => (
-          <li>
-            <time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time>
-            <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-            <p>{post.data.summary}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <h2>写作</h2>
+    <Writing />
   </section>
 </Base>

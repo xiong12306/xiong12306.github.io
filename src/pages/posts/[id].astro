@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
+import { sectionName, type SectionId } from "../../sections";
 
 export async function getStaticPaths() {
   return (await getCollection("posts")).map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -11,9 +12,12 @@ const { Content } = await render(post);
 
 <Base title={`${post.data.title}｜熊健`} description={post.data.summary}>
   <article class="prose post">
-    <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
+    <span class="meta">
+      <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
+      <a href={`/${post.data.section}/`}>{sectionName(post.data.section as SectionId)}</a>
+    </span>
     <h1>{post.data.title}</h1>
     <Content />
-    <p><a href="/posts/">全部观点</a></p>
+    <p><a href="/posts/">全部写作</a></p>
   </article>
 </Base>

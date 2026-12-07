@@ -2,6 +2,7 @@
 title: 这里以后写点什么
 date: 2026-12-08
 summary: 开一个栏目，放我对做工具、写代码和用 AI 的看法。
+section: opinions
 ---
 
 这个栏目用来放我自己的看法。

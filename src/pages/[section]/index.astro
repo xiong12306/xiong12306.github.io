@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import Writing from "../../components/Writing.astro";
+import { SECTIONS } from "../../sections";
+
+export const getStaticPaths = () => SECTIONS.map((s) => ({ params: { section: s.id }, props: { s } }));
+const { s } = Astro.props;
+---
+
+<Base title={`${s.name}｜熊健`} description={s.about}>
+  <section class="prose">
+    <h2>写作</h2>
+    <Writing section={s.id} />
+  </section>
+</Base>

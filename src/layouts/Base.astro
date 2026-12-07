@@ -15,7 +15,7 @@ const github = "https://github.com/xiong12306";
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title="熊健的观点" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="熊健的写作" href="/rss.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://xiong12306.github.io/avatar.jpg" />
@@ -26,7 +26,7 @@ const github = "https://github.com/xiong12306";
       <nav>
         <a href="/#projects">项目</a>
         <a href="/#work">工作</a>
-        <a href="/posts/">观点</a>
+        <a href="/posts/">写作</a>
         <a href={github}>GitHub</a>
       </nav>
     </header>
@@ -34,7 +34,7 @@ const github = "https://github.com/xiong12306";
     <main><slot /></main>
 
     <footer>
-      <p>用 Astro 写的，<a href={`${github}/xiong12306.github.io`}>源码在这里</a>。观点栏目可以用 <a href="/rss.xml">RSS</a> 订阅。</p>
+      <p>用 Astro 写的，<a href={`${github}/xiong12306.github.io`}>源码在这里</a>。写作可以用 <a href="/rss.xml">RSS</a> 订阅。</p>
     </footer>
 
     <style is:global>
@@ -155,13 +155,22 @@ const github = "https://github.com/xiong12306";
       .list { margin: 0; padding-left: 1.2em; }
       .posts { list-style: none; margin: 0 0 20px; padding: 0; }
       .posts li { margin-bottom: 22px; }
-      .posts time { display: block; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
-      .posts a { font: 700 21px/1.4 var(--hand); }
+      .meta { display: flex; gap: 10px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+      .posts .title { font: 700 21px/1.4 var(--hand); }
+      .empty { color: var(--soft); padding: 28px 0; }
+      .tabs {
+        display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      }
+      .tabs a { padding: 5px 14px; border-radius: 7px; text-decoration: none; font-size: 15px; }
+      .tabs a:hover { background: var(--paper); }
+      .tabs a[aria-current] { background: var(--ink); color: #fff; }
+      .tabs span { font-size: 12px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+      .prose .tabs-about { color: var(--soft); font-size: 14px; margin: 10px 0 26px; }
       .posts p { margin: 4px 0 0; color: var(--soft); }
 
       .post { padding-bottom: 8px; }
       .post h1 { font-size: clamp(30px, 6vw, 40px); margin: 6px 0 28px; }
-      .post time { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
       .post h2 { font-size: 24px; margin: 36px 0 12px; }
       .post h3 { font-size: 20px; margin: 28px 0 8px; }
       .post ul, .post ol { padding-left: 1.3em; margin: 0 0 12px; }

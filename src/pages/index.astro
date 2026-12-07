@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import Writing from "../components/Writing.astro";
+import { sectionName, type SectionId } from "../sections";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.data.date);
@@ -38,7 +40,6 @@ const work = [
   "交付：容器化部署，端到端的自动化测试。",
 ];
 const stack = ["TypeScript", "React", "Next.js", "Vue", "Konva", "Three.js", "Node.js", "Python", "Go", "Docker"];
-const day = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="熊健｜做创作工具的全栈工程师" description="熊健，全栈工程师，做 AI 创作工具：从画布和编辑器，到模型接入、服务和部署。">
@@ -76,7 +77,7 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
           {
             posts.slice(0, 2).map((post, i) => (
               <a class="node note" href={`/posts/${post.id}/`} style={`--x:${450 + i * 24}px;--y:${560 + i * 130}px;--tilt:${i ? -1.5 : 2}deg`}>
-                <small>我写的</small>
+                <small>{sectionName(post.data.section as SectionId)}</small>
                 {post.data.title}
               </a>
             ))
@@ -119,19 +120,8 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
       </section>
 
       <section class="prose" id="posts">
-        <h2>观点</h2>
-        <ul class="posts">
-          {
-            posts.slice(0, 3).map((post) => (
-              <li>
-                <time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time>
-                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-                <p>{post.data.summary}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <p><a href="/posts/">看全部</a></p>
+        <h2>写作</h2>
+        <Writing limit={3} />
       </section>
 
       <section class="prose" id="contact">
