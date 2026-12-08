@@ -2,6 +2,12 @@
 export const github = "https://github.com/xiong12306";
 export const projects = [
   {
+    name: "开练",
+    url: "https://xiong12306.github.io/kailian/",
+    detail: "给健身新手用的训练助手，装在手机上就能用。按你的目标排好每周计划，逐组记录并自动给出下次的重量，顺带记饮食和体重，还能拍视频检查深蹲、硬拉的姿势。数据只存在自己手机里。",
+    stack: ["React 19", "TypeScript", "PWA", "IndexedDB", "MediaPipe"],
+  },
+  {
     name: "Collab Docs",
     url: `${github}/collab-docs`,
     detail: "多人同时编辑同一篇文档，能看到彼此的光标和选区。同步用 Yjs 的 CRDT，编辑器是 Tiptap，带文档权限管理，数据存在 Supabase。",
